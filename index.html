@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    background:rgb(70, 200, 218);
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    animation:slideDown 0.8s ease-in-out;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-100%); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-list{
+    display:flex;
+    gap:20px;
+}
+
+.nav-list li{
+    list-style:none;
+    cursor:pointer;
+}
+
+.nav-list li:hover{
+    color:#6a5acd;
+}
+
+.right{
+    display:flex;
+    gap:10px;
+}
+
+.search-box{
+    padding:8px 12px;
+    border-radius:20px;
+    border:none;
+}
+
+.btn{
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+    cursor:pointer;
+}
+
+.login{
+    background:white;
+}
+
+.signup{
+    background:#ff6a00;
+    color:white;
+}
+
+.menu-icon{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    height:60vh;
+    background:url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b') no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position:relative;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+/* CURRENT WEATHER */
+.current-weather{
+    text-align:center;
+    padding:30px;
+    background:rgb(171, 215, 228);
+}
+
+.current-weather h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.current-weather p{
+    margin:5px 0;
+    font-size:16px;
+}
+
+/* WEATHER CARDS */
+.weather{
+    padding:40px 20px;
+    background: rgb(171, 215, 228);
+}
+
+.weather-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+}
+
+.weather-card{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.weather-card:hover{
+    transform:translateY(-5px);
+}
+
+.weather-card h3{
+    margin:10px 0;
+}
+
+.weather-card a{
+    text-decoration:none;
+    color:#ff6a00;
+    font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .menu-icon{
+        display:block;
+    }
+
+    .nav-list{
+        position:absolute;
+        top:60px;
+        left:0;
+        background:rgb(70, 200, 218);
+        width:100%;
+        flex-direction:column;
+        display:none;
+        text-align:center;
+    }
+
+    .nav-list.active{
+        display:flex;
+    }
+
+    .right{
+        display:none;
+    }
+}
+/* footer */
+footer{
+    background-color: black;
+    color:rgb(248, 244, 244);
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+    <div class="left">
+        <h1 class="logo">Weather</h1>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+        <ul class="nav-list" id="menu">
+            <li>Getting Started</li>
+            <li>Weather APIs</li>
+            <li>Pricing</li>
+            <li>Marketplace</li>
+            <li>Maps</li>
+            <li>News</li>
+        </ul>
+    </div>
+
+    <div class="right">
+        <input type="text" placeholder="Search..." class="search-box">
+        <button class="btn login">Login</button>
+        <button class="btn signup">Sign up</button>
+    </div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Weather Forecast</h1>
+    </div>
+</section>
+
+<!-- CURRENT WEATHER -->
+<section class="current-weather">
+    <h2>Wednesday</h2>
+    <p>Temperature: 32°C</p>
+    <p>Wind: 12 km/h</p>
+    <p>Pressure: 1102 hPa</p>
+</section>
+
+<!-- WEEKLY WEATHER -->
+<section class="weather">
+    <div class="weather-section">
+
+        <div class="weather-card">
+            <h3>Sun</h3>
+            <p>30°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Mon</h3>
+            <p>32°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Tue</h3>
+            <p>29°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Wed</h3>
+            <p>28°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Thu</h3>
+            <p>31°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Fri</h3>
+            <p>33°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+        <div class="weather-card">
+            <h3>Sat</h3>
+            <p>30°C</p>
+            <a href="#">View Detail</a>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+</script>
+<footer>
+    <p>@all Right</p>
+</footer>
+
+</body>
+</html>
